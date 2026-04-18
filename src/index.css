@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+html, body, #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+@layer base {
+
+  :root {
+    --bg-primary: #0d1117;        /* Website background */
+    --bg-secondary: #161b22;      /* Editor background */
+    --bg-tertiary: #21262d;       /* Line numbers background */
+    
+    --primary: #58a6ff;           /* Main accent - buttons, active */
+    --primary-light: #79c0ff;     /* Primary hover */
+    --primary-dark: #1f6feb;      /* Primary active */
+    
+    --secondary: #d2a8ff;         /* Secondary accent - syntax */
+    --secondary-light: #e2c5ff;   /* Secondary hover */
+    --secondary-dark: #8957e5;    /* Secondary active */
+    
+    --text-primary: #f0f6fc;      /* Main text */
+    --text-secondary: #8b949e;    /* Dimmed text */
+    --text-tertiary: #484f58;     /* Disabled text */
+    
+    --border: #30363d;            /* Borders */
+    --divider: #21262d;           /* Dividers */
+  }
+  
+}
+
+
+@layer components{
+ .tabs {
+    width: 90%;
+    height: 80vh;
+    border: 2px solid var(--border);
+    border-radius: 0.5rem;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+   
+    
+  }
+
+  /* Shimmer effect styles */
+.shimmer {
+  animation: shimmer 2.5s infinite;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+}
+
+.shimmer-layer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent
+  );
+  animation: slideShimmer 2s infinite;
+}
+
+.shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent
+  );
+  animation: shimmerMove 1.5s infinite linear;
+  height: 100%;
+  width: 50px;
+  transform: skewX(-20deg);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes slideShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes shimmerMove {
+  0% {
+    left: -100px;
+  }
+  100% {
+    left: calc(100% + 100px);
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+  
+  @media (min-width: 640px) {
+    .tabs {
+      width: 90%;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .tabs {
+      width: 50%;
+    }
+  }
+  
+}
+
+/* Add to your global styles or :root */
